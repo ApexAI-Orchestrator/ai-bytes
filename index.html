@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artificial Intelligence Bytes — Learn AI, Daily News &amp; AI → SI Projects</title>
+  <meta name="description" content="Artificial Intelligence Bytes — free AI learning resources, daily AI news, school projects, and the AI to Super Intelligence (SI) roadmap. No paid plans." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white font-extrabold text-sm shadow-md shadow-indigo-500/20">
+          AI
+        </div>
+        <div class="leading-tight">
+          <span class="font-extrabold text-base tracking-tight sm:hidden">AI Bytes</span>
+          <span class="hidden sm:inline font-extrabold text-base tracking-tight">Artificial Intelligence Bytes</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#home" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Home</a>
+        <a href="#learn" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Learn &amp; News</a>
+        <a href="#services" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Services</a>
+        <a href="#plans" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Plans</a>
+        <a href="#contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" type="button" aria-label="Toggle dark mode" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900 transition">
+          <span id="themeIcon" class="text-base leading-none">🌙</span>
+        </button>
+        <button id="authOpenBtn" type="button" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition">
+          Sign In
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Open menu" class="md:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#home" class="block py-1.5 hover:text-indigo-600">Home</a>
+      <a href="#learn" class="block py-1.5 hover:text-indigo-600">Learn &amp; News</a>
+      <a href="#services" class="block py-1.5 hover:text-indigo-600">Services</a>
+      <a href="#plans" class="block py-1.5 hover:text-indigo-600">Plans</a>
+      <a href="#contact" class="block py-1.5 hover:text-indigo-600">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Advertisement placement: connect an approved ad network after site review. -->
+    <div id="ad-slot-top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4" aria-label="Advertisement">
+      <div class="min-h-[72px] rounded-xl border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center text-xs text-slate-400">Advertisement</div>
+    </div>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative overflow-hidden py-16 sm:py-24">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-br from-indigo-50 via-white to-violet-50 dark:from-slate-950 dark:via-slate-950 dark:to-indigo-950/30"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60 mb-6">
+          🚀 Daily AI News • School Projects • AI → SI Roadmap
+        </span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight max-w-4xl mx-auto leading-tight">
+          <span class="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">Artificial Intelligence Bytes</span>
+          <span class="block mt-2">Master AI Technology</span>
+        </h1>
+        <p class="mt-6 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+          Practical lessons, daily AI news updates, main school projects, and step-by-step pathways from Narrow AI to Super Intelligence (SI).
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="#learn" class="w-full sm:w-auto px-6 py-3 rounded-xl font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-lg shadow-indigo-500/25 transition">
+            Explore Lessons &amp; News
+          </a>
+          <a href="#contact" class="w-full sm:w-auto px-6 py-3 rounded-xl font-semibold border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-900 transition">
+            Contact Us
+          </a>
+        </div>
+
+        <!-- Quick Roadmap Strip -->
+        <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
+          <button type="button" data-filter="School Projects" class="roadmap-btn p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition shadow-sm">
+            <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Stage 1</p>
+            <h3 class="mt-1 font-bold text-base">Narrow AI &amp; Projects</h3>
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Hands-on school &amp; starter AI apps.</p>
+          </button>
+          <button type="button" data-filter="Earn with AI" class="roadmap-btn p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition shadow-sm">
+            <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Stage 2</p>
+            <h3 class="mt-1 font-bold text-base">Agentic Automation</h3>
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Workflows &amp; real-world AI value.</p>
+          </button>
+          <button type="button" data-filter="AI to SI" class="roadmap-btn p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition shadow-sm">
+            <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Stage 3</p>
+            <h3 class="mt-1 font-bold text-base">AGI Foundations</h3>
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Reasoning, memory &amp; multi-agent systems.</p>
+          </button>
+          <button type="button" data-filter="Daily News" class="roadmap-btn p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition shadow-sm">
+            <p class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Stage 4</p>
+            <h3 class="mt-1 font-bold text-base">SI &amp; Safety News</h3>
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Stay ahead of daily breakthroughs.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LEARN & NEWS SECTION ==================== -->
+    <section id="learn" class="py-16 border-t border-slate-200 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <h2 class="text-3xl font-extrabold tracking-tight">Learn, Daily News &amp; Projects</h2>
+            <p class="mt-2 text-slate-600 dark:text-slate-400">Filter by track or search any AI topic, project, or news brief.</p>
+          </div>
+          <input id="searchInput" type="search" placeholder="Search lessons, projects, news..." class="w-full md:w-72 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div id="filterBar" class="flex flex-wrap gap-2 mb-8">
+          <button type="button" data-cat="All" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white">All</button>
+          <button type="button" data-cat="Daily News" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500">Daily News</button>
+          <button type="button" data-cat="School Projects" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500">School Projects</button>
+          <button type="button" data-cat="AI to SI" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500">AI to SI</button>
+          <button type="button" data-cat="Earn with AI" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500">Earn with AI</button>
+        </div>
+
+        <!-- Lesson Grid -->
+        <div id="lessonGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICES SECTION ==================== -->
+    <section id="services" class="py-16 bg-white dark:bg-slate-900/50 border-t border-slate-200 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="text-3xl font-extrabold tracking-tight">Our Services</h2>
+          <p class="mt-2 text-slate-600 dark:text-slate-400">Practical AI education and project guidance tailored for students, educators, and founders.</p>
+        </div>
+        <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PLANS SECTION (FREE LEARNING EDITION) ==================== -->
+    <section id="plans" class="py-16 border-t border-slate-200 dark:border-slate-800">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Free learning for everyone</span>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight">Everything on this website is free</h2>
+        <p class="mt-4 text-slate-600 dark:text-slate-400">Read lessons, explore AI resources, practise with school projects, and follow daily AI news at your own pace. No subscriptions, paid plans, or checkout.</p>
+        <a href="#learn" class="mt-7 inline-block px-6 py-3 rounded-xl font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition">Explore Free Lessons</a>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT & SUPPORT SECTION ==================== -->
+    <section id="contact" class="py-16 bg-white dark:bg-slate-900/50 border-t border-slate-200 dark:border-slate-800">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+          <div>
+            <h2 class="text-3xl font-extrabold tracking-tight">Contact Us</h2>
+            <p class="mt-3 text-slate-600 dark:text-slate-400">
+              Have a question about a lesson, school project, or collaboration? Reach out directly and we will respond by email.
+            </p>
+            <div class="mt-6 p-5 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Email Support</p>
+              <a href="mailto:artificialintelligencebytes62@gmail.com" class="mt-1 inline-block font-semibold text-indigo-600 dark:text-indigo-400 break-all hover:underline">
+                artificialintelligencebytes62@gmail.com
+              </a>
+            </div>
+            <div class="mt-6 space-y-3">
+              <details class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <summary class="font-semibold text-sm cursor-pointer">Is everything on this website free?</summary>
+                <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Yes. All lessons, daily AI news briefs, and school project guides are completely free to read and use.</p>
+              </details>
+              <details class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <summary class="font-semibold text-sm cursor-pointer">Can I use this website on mobile and laptop?</summary>
+                <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Yes. The layout is fully responsive across phones, tablets, and desktop screens.</p>
+              </details>
+            </div>
+          </div>
+
+          <form id="contactForm" class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+            <div>
+              <label for="contactName" class="block text-sm font-medium mb-1">Your Name</label>
+              <input id="contactName" type="text" required class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Enter your name" />
+            </div>
+            <div>
+              <label for="contactEmail" class="block text-sm font-medium mb-1">Your Email</label>
+              <input id="contactEmail" type="email" required class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="you@example.com" />
+            </div>
+            <div>
+              <label for="contactMsg" class="block text-sm font-medium mb-1">Message</label>
+              <textarea id="contactMsg" rows="4" required class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="Tell us what you want to learn or build..."></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition">
+              Send Inquiry via Email
+            </button>
+            <p id="contactStatus" class="text-xs text-slate-500 hidden"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advertisement placement: connect an approved ad network after site review. -->
+    <div id="ad-slot-bottom" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6" aria-label="Advertisement">
+      <div class="min-h-[72px] rounded-xl border border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center text-xs text-slate-400">Advertisement</div>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-10 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <p>© 2026 Artificial Intelligence Bytes. All rights reserved.</p>
+      <div class="flex items-center gap-5">
+        <a href="mailto:artificialintelligencebytes62@gmail.com" class="hover:text-indigo-600">Support</a>
+        <a href="#learn" class="hover:text-indigo-600">Lessons</a>
+        <a href="#plans" class="hover:text-indigo-600">Plans</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== LESSON READER MODAL ==================== -->
+  <div id="lessonModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modalCat" class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400"></span>
+          <h3 id="modalTitle" class="mt-1 text-2xl font-extrabold"></h3>
+        </div>
+        <button id="closeLessonModal" type="button" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <p id="modalSummary" class="mt-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      <pre id="modalCode" class="mt-4 p-4 rounded-xl bg-slate-950 text-slate-100 text-xs overflow-x-auto"></pre>
+      <div class="mt-6 flex justify-end">
+        <button id="closeLessonModalBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== AUTH MODAL (STRICT NO-FAKE-LOGIN) ==================== -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-extrabold">Account Sign In</h3>
+        <button id="closeAuthModal" type="button" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
+        Authentication connects directly to your Firebase project when configured. No fake local login or hardcoded admin passkey is used.
+      </p>
+      <form id="authForm" class="space-y-3">
+        <input id="authEmail" type="email" required placeholder="Email address" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm" />
+        <input id="authPassword" type="password" required placeholder="Password" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm" />
+        <p id="authError" class="text-xs text-rose-600 dark:text-rose-400 hidden"></p>
+        <button type="submit" class="w-full py-2.5 rounded-xl font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING AI CHATBOT ==================== -->
+  <button id="chatToggle" type="button" aria-label="Open AI Bytes Assistant" class="fixed bottom-5 right-5 z-40 px-4 py-3 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-xl shadow-indigo-500/30 flex items-center gap-2 transition">
+    💬 <span>AI Bytes Assistant</span>
+  </button>
+
+  <div id="chatBox" class="hidden fixed bottom-20 right-5 z-40 w-[calc(100vw-2.5rem)] max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col">
+    <div class="px-4 py-3 bg-indigo-600 text-white flex items-center justify-between">
+      <div>
+        <p class="font-bold text-sm">AI Bytes Assistant</p>
+        <p class="text-[11px] text-indigo-100">Connected via /.netlify/functions/chat</p>
+      </div>
+      <button id="chatClose" type="button" class="text-white/80 hover:text-white">✕</button>
+    </div>
+    <div id="chatMessages" class="p-4 h-64 overflow-y-auto space-y-3 text-sm">
+      <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800">
+        Hi! I'm the AI Bytes Assistant. Ask me about our lessons, school projects, or the AI → SI roadmap.
+      </div>
+    </div>
+    <form id="chatForm" class="p-3 border-t border-slate-200 dark:border-slate-800 flex gap-2">
+      <input id="chatInput" type="text" required placeholder="Ask a question..." class="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none" />
+      <button type="submit" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold">Send</button>
+    </form>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script type="module">
+    const SUPPORT_EMAIL = "artificialintelligencebytes62@gmail.com";
+
+    // Curated content catalog
+    const LESSONS = [
+      {
+        id: "l1",
+        category: "Daily News",
+        level: "All Levels",
+        title: "AI Safety & Open-Weight Model Updates",
+        summary: "A concise daily brief covering new open-weight reasoning models, efficiency gains, and practical takeaways for students and developers.",
+        code: "# Quick check: summarize today's AI news\ntopic = 'Open-weight reasoning models'\nprint(f'Daily Brief Ready: {topic}')"
+      },
+      {
+        id: "l2",
+        category: "School Projects",
+        level: "Beginner",
+        title: "AI Study Tutor with Flashcards",
+        summary: "Build a clean school project that turns class notes into quick revision questions and interactive quizzes.",
+        code: "notes = {'AI': 'Machines simulating human intelligence'}\nfor term, definition in notes.items():\n    print(f'Q: What is {term}? -> A: {definition}')"
+      },
+      {
+        id: "l3",
+        category: "School Projects",
+        level: "Intermediate",
+        title: "Smart Waste Classifier Concept",
+        summary: "Design a computer-vision project pipeline that sorts recyclable and organic waste categories with confidence scores.",
+        code: "labels = ['Plastic', 'Paper', 'Organic', 'Metal']\nprint('Model classes:', ', '.join(labels))"
+      },
+      {
+        id: "l4",
+        category: "AI to SI",
+        level: "Intermediate",
+        title: "From Narrow AI to Multi-Agent Systems",
+        summary: "Understand how specialized AI agents collaborate using planning, tool calls, and shared memory on the road toward AGI and SI.",
+        code: "agents = ['Researcher', 'Coder', 'Reviewer']\nprint('Active team:', ' -> '.join(agents))"
+      },
+      {
+        id: "l5",
+        category: "AI to SI",
+        level: "Advanced",
+        title: "Super Intelligence Alignment Basics",
+        summary: "Core concepts behind keeping increasingly capable AI systems safe, interpretable, and aligned with human goals.",
+        code: "principles = ['Safety', 'Transparency', 'Human Oversight']\nfor p in principles:\n    print('Check:', p)"
+      },
+      {
+        id: "l6",
+        category: "Earn with AI",
+        level: "Beginner",
+        title: "Practical AI Automation Blueprints",
+        summary: "Learn how to use AI responsibly to save time on research, documentation, and small-business workflows.",
+        code: "steps = ['Identify repetitive task', 'Design prompt', 'Verify output']\nprint('Workflow:', steps)"
+      }
+    ];
+
+    const SERVICES = [
+      { title: "Structured AI Lessons", desc: "Clear, step-by-step guides from Python basics to modern LLM and agent concepts." },
+      { title: "School Project Mentoring", desc: "Architecture guidance, starter code, and viva preparation for standout AI projects." },
+      { title: "AI → SI Research Briefs", desc: "Regular news digests explaining how current breakthroughs connect to Super Intelligence." }
+    ];
+
+    // Theme toggle
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    function setTheme(dark) {
+      document.documentElement.classList.toggle("dark", dark);
+      themeIcon.textContent = dark ? "☀️" : "🌙";
+    }
+    setTheme(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    themeToggle.addEventListener("click", () => {
+      setTheme(!document.documentElement.classList.contains("dark"));
+    });
+
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    mobileMenuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+    mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mobileMenu.classList.add("hidden")));
+
+    // Render Lessons
+    let activeCategory = "All";
+    const lessonGrid = document.getElementById("lessonGrid");
+    const searchInput = document.getElementById("searchInput");
+
+    function renderLessons() {
+      const q = (searchInput.value || "").toLowerCase().trim();
+      const filtered = LESSONS.filter(item => {
+        const matchCat = activeCategory === "All" || item.category === activeCategory;
+        const matchQ = !q || item.title.toLowerCase().includes(q) || item.summary.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (!filtered.length) {
+        lessonGrid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500">No matching lessons found. Try another search or category.</div>`;
+        return;
+      }
+
+      lessonGrid.innerHTML = filtered.map(item => `
+        <article class="flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 transition shadow-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs font-semibold">
+              <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">${item.category}</span>
+              <span class="text-slate-500">${item.level}</span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold leading-snug">${item.title}</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${item.summary}</p>
+          </div>
+          <button type="button" data-lesson="${item.id}" class="open-lesson mt-5 w-full py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 hover:bg-indigo-600 hover:text-white hover:border-indigo-600 transition">
+            Read Lesson
+          </button>
+        </article>
+      `).join("");
+
+      lessonGrid.querySelectorAll(".open-lesson").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const lesson = LESSONS.find(l => l.id === btn.dataset.lesson);
+          if (!lesson) return;
+          document.getElementById("modalCat").textContent = `${lesson.category} • ${lesson.level}`;
+          document.getElementById("modalTitle").textContent = lesson.title;
+          document.getElementById("modalSummary").textContent = lesson.summary;
+          document.getElementById("modalCode").textContent = lesson.code;
+          document.getElementById("lessonModal").classList.remove("hidden");
+        });
+      });
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        const isActive = btn.dataset.cat === cat;
+        btn.className = isActive
+          ? "cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white"
+          : "cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500";
+      });
+      renderLessons();
+    }
+
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => setCategory(btn.dataset.cat));
+    });
+    document.querySelectorAll(".roadmap-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setCategory(btn.dataset.filter);
+        document.getElementById("learn").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+    searchInput.addEventListener("input", renderLessons);
+
+    // Render Services
+    document.getElementById("servicesGrid").innerHTML = SERVICES.map(s => `
+      <div class="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+        <div>
+          <h3 class="text-lg font-bold">${s.title}</h3>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${s.desc}</p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Free access</span>
+          <a href="#learn" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">Explore →</a>
+        </div>
+      </div>
+    `).join("");
+
+    // Lesson modal controls
+    const lessonModal = document.getElementById("lessonModal");
+    document.getElementById("closeLessonModal").addEventListener("click", () => lessonModal.classList.add("hidden"));
+    document.getElementById("closeLessonModalBtn").addEventListener("click", () => lessonModal.classList.add("hidden"));
+
+    // Auth modal controls (honest backend requirement)
+    const authModal = document.getElementById("authModal");
+    const authError = document.getElementById("authError");
+    document.getElementById("authOpenBtn").addEventListener("click", () => {
+      authError.classList.add("hidden");
+      authModal.classList.remove("hidden");
+    });
+    document.getElementById("closeAuthModal").addEventListener("click", () => authModal.classList.add("hidden"));
+    document.getElementById("authForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      authError.textContent = "Firebase Authentication is not connected yet. Connect your Firebase project config to enable live sign-in.";
+      authError.classList.remove("hidden");
+    });
+
+    // Contact form (opens user's email client with pre-filled inquiry)
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("contactName").value.trim();
+      const email = document.getElementById("contactEmail").value.trim();
+      const msg = document.getElementById("contactMsg").value.trim();
+      const subject = encodeURIComponent(`AI Bytes Inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${msg}`);
+      window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
+      const status = document.getElementById("contactStatus");
+      status.textContent = "Opening your email app to send the message to " + SUPPORT_EMAIL;
+      status.classList.remove("hidden");
+    });
+
+    // Chatbot controls
+    const chatBox = document.getElementById("chatBox");
+    const chatMessages = document.getElementById("chatMessages");
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+    document.getElementById("chatToggle").addEventListener("click", () => chatBox.classList.toggle("hidden"));
+    document.getElementById("chatClose").addEventListener("click", () => chatBox.classList.add("hidden"));
+
+    function appendChat(text, isUser) {
+      const div = document.createElement("div");
+      div.className = isUser
+        ? "p-3 rounded-xl bg-indigo-600 text-white ml-8"
+        : "p-3 rounded-xl bg-slate-100 dark:bg-slate-800 mr-8";
+      div.textContent = text;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    async function askGeminiChatbot(userMsg) {
+      try {
+        const res = await fetch("/.netlify/functions/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: userMsg })
+        });
+        const data = await res.json();
+        if (res.ok && data.reply) return data.reply;
+        return data.error || `The AI Bytes Assistant is currently offline. Please email ${SUPPORT_EMAIL} for help.`;
+      } catch {
+        return `I could not reach the chatbot server in this preview. Please email ${SUPPORT_EMAIL} for assistance.`;
+      }
+    }
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = chatInput.value.trim();
+      if (!msg) return;
+      appendChat(msg, true);
+      chatInput.value = "";
+      const reply = await askGeminiChatbot(msg);
+      appendChat(reply, false);
+    });
+
+    // Close modals and chatbox with Escape key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        lessonModal.classList.add("hidden");
+        authModal.classList.add("hidden");
+        chatBox.classList.add("hidden");
+      }
+    });
+
+    // Initial render
+    renderLessons();
+  </script>
+</body>
+</html>
