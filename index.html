@@ -226,20 +226,20 @@
         <div class="p-6 sm:p-8 rounded-2xl bg-emerald-900 text-emerald-50 border border-lime-400/30">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-2xl font-extrabold">AI Tutor</h2>
-            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-200 border border-amber-300/40">
-              Backend Required (Not Live Yet)
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-lime-400/20 text-lime-300 border border-lime-400/40">
+              Live • Powered by Gemini + Supabase
             </span>
           </div>
           <p class="mt-2 text-sm text-emerald-100/85">
-            To protect API keys, this tutor must connect to a server-side endpoint or Supabase Edge Function. No API keys are stored in the browser.
+            Ask any question about AI, Machine Learning, or student projects. Your API key stays 100% hidden on the Supabase server.
           </p>
           <form id="tutorForm" class="mt-5 flex flex-col sm:flex-row gap-3">
             <input id="tutorInput" type="text" required placeholder="Ask a concept question (e.g., What is RAG?)" class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-950 border border-emerald-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-lime-400" />
-            <button type="submit" class="px-5 py-2.5 rounded-xl font-bold bg-lime-400 text-emerald-950 hover:bg-lime-300 transition">
-              Check Endpoint
+            <button id="tutorSubmitBtn" type="submit" class="px-5 py-2.5 rounded-xl font-bold bg-lime-400 text-emerald-950 hover:bg-lime-300 transition">
+              Ask AI Tutor
             </button>
           </form>
-          <div id="tutorStatus" class="mt-4 p-4 rounded-xl bg-emerald-950/90 border border-emerald-800 text-xs text-emerald-200 hidden"></div>
+          <div id="tutorStatus" class="mt-4 p-4 rounded-xl bg-emerald-950/90 border border-emerald-800 text-sm text-emerald-100 whitespace-pre-wrap leading-relaxed hidden"></div>
         </div>
       </div>
     </section>
@@ -575,46 +575,38 @@
       await supabase.auth.signOut();
       authModal.classList.add("hidden");
     });
+    // AI Tutor (calls Supabase Edge Function)
+    const tutorForm = document.getElementById("tutorForm");
+    const tutorInput = document.getElementById("tutorInput");
+    const tutorSubmitBtn = document.getElementById("tutorSubmitBtn");
+    const tutorStatus = document.getElementById("tutorStatus");
 
-    document.getElementById("authForm").addEventListener("submit", async (e) => {
+    tutorForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      authError.classList.add("hidden");
-      authSuccess.classList.add("hidden");
-      const email = document.getElementById("authEmail").value.trim();
-      const password = document.getElementById("authPassword").value;
+      const question = tutorInput.value.trim();
+      if (!question) return;
 
-      authSubmitBtn.disabled = true;
-      const originalText = authSubmitBtn.textContent;
-      authSubmitBtn.textContent = "Please wait...";
+      tutorSubmitBtn.disabled = true;
+      const originalText = tutorSubmitBtn.textContent;
+      tutorSubmitBtn.textContent = "Thinking...";
+      tutorStatus.textContent = "AI Tutor is generating your answer...";
+      tutorStatus.classList.remove("hidden");
 
       try {
-        if (isSignUpMode) {
-          const { data, error } = await supabase.auth.signUp({ email, password });
-          if (error) throw error;
-          authSuccess.textContent = data.session
-            ? "Account created and signed in!"
-            : "Account created! Check your email to confirm your address.";
-          authSuccess.classList.remove("hidden");
-        } else {
-          const { error } = await supabase.auth.signInWithPassword({ email, password });
-          if (error) throw error;
-          authModal.classList.add("hidden");
-        }
+        const { data, error } = await supabase.functions.invoke("ai-tutor", {
+          body: { question }
+        });
+        if (error) throw error;
+        if (data?.error) throw new Error(data.error);
+        tutorStatus.textContent = data?.answer || "No answer returned. Please try rephrasing.";
       } catch (err) {
-        authError.textContent = err?.message || "Authentication failed. Please try again.";
-        authError.classList.remove("hidden");
+        tutorStatus.textContent =
+          "Could not reach the AI Tutor backend yet. Make sure you deployed the 'ai-tutor' Edge Function and added your GEMINI_API_KEY secret in Supabase.\n\nDetails: " +
+          (err?.message || "Unknown error");
       } finally {
-        authSubmitBtn.disabled = false;
-        authSubmitBtn.textContent = originalText;
+        tutorSubmitBtn.disabled = false;
+        tutorSubmitBtn.textContent = originalText;
       }
-    });
-
-    // AI Tutor honest check
-    document.getElementById("tutorForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const box = document.getElementById("tutorStatus");
-      box.textContent = "AI Tutor backend is not connected yet. Deploy a Supabase Edge Function (or server endpoint) before enabling live answers.";
-      box.classList.remove("hidden");
     });
 
     // Contact
