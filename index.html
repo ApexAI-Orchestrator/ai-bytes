@@ -310,18 +310,27 @@
   <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
     <div class="bg-white dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 rounded-2xl max-w-md w-full p-6 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-xl font-extrabold">Student Sign In</h3>
+        <h3 id="authModalTitle" class="text-xl font-extrabold">Student Sign In</h3>
         <button id="closeAuthModal" type="button" class="p-2 rounded-lg hover:bg-emerald-100 dark:hover:bg-emerald-900">✕</button>
       </div>
-      <p class="text-xs text-emerald-900/75 dark:text-emerald-200/75">
-        Configure your Supabase project URL and publishable anon key in Stage 2 to enable live sign-in, profiles, and RLS-protected dashboards.
+      <p id="authModeHint" class="text-xs text-emerald-900/75 dark:text-emerald-200/75">
+        Connected live to Supabase Auth. Sign in or create a free student account.
       </p>
       <form id="authForm" class="space-y-3">
         <input id="authEmail" type="email" required placeholder="Email address" class="w-full px-4 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-900/50 border border-emerald-200 dark:border-emerald-800 text-sm" />
-        <input id="authPassword" type="password" required placeholder="Password" class="w-full px-4 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-900/50 border border-emerald-200 dark:border-emerald-800 text-sm" />
-        <p id="authError" class="text-xs text-amber-700 dark:text-amber-300 hidden"></p>
-        <button type="submit" class="w-full py-2.5 rounded-xl font-bold bg-lime-400 text-emerald-950">Sign In</button>
+        <input id="authPassword" type="password" required minlength="6" placeholder="Password (min 6 characters)" class="w-full px-4 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-900/50 border border-emerald-200 dark:border-emerald-800 text-sm" />
+        <p id="authError" class="text-xs text-red-600 dark:text-red-400 hidden"></p>
+        <p id="authSuccess" class="text-xs text-emerald-700 dark:text-lime-300 hidden"></p>
+        <button id="authSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl font-bold bg-lime-400 text-emerald-950 hover:bg-lime-300 transition">Sign In</button>
       </form>
+      <div class="flex items-center justify-between text-xs pt-1">
+        <button id="authToggleModeBtn" type="button" class="underline font-semibold text-emerald-700 dark:text-lime-400">
+          Need an account? Sign Up
+        </button>
+        <button id="authSignOutBtn" type="button" class="hidden underline font-semibold text-red-600 dark:text-red-400">
+          Sign Out
+        </button>
+      </div>
     </div>
   </div>
 
@@ -330,7 +339,7 @@
     <div class="bg-white dark:bg-emerald-950 border border-emerald-200 dark:border-emerald-800 rounded-2xl max-w-lg w-full p-6 space-y-3">
       <div class="flex items-center justify-between">
         <h3 id="legalTitle" class="text-xl font-extrabold"></h3>
-        <button id="closeLegalModal" type="button" class="p-2 rounded-lg">✕</button>
+        <button id="closeLegalModal" type="button" class="p-2 rounded-lg hover:bg-emerald-100 dark:hover:bg-emerald-900">✕</button>
       </div>
       <p id="legalBody" class="text-sm leading-relaxed"></p>
     </div>
@@ -350,6 +359,12 @@
   </div>
 
   <script type="module">
+    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+    const SUPABASE_URL = "https://gheterecupzvdullikbw.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_2VugnixwD9N-zjZ-E5YVNg_-9F_Q9J8";
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
     const SUPPORT_EMAIL = "artificialintelligencebytes62@gmail.com";
 
     const ROADMAP = [
@@ -514,13 +529,84 @@
     document.getElementById("closeLessonModal").addEventListener("click", () => lessonModal.classList.add("hidden"));
 
     const authModal = document.getElementById("authModal");
+    const authOpenBtn = document.getElementById("authOpenBtn");
+    const authModalTitle = document.getElementById("authModalTitle");
+    const authSubmitBtn = document.getElementById("authSubmitBtn");
+    const authToggleModeBtn = document.getElementById("authToggleModeBtn");
+    const authSignOutBtn = document.getElementById("authSignOutBtn");
     const authError = document.getElementById("authError");
-    document.getElementById("authOpenBtn").addEventListener("click", () => { authError.classList.add("hidden"); authModal.classList.remove("hidden"); });
+    const authSuccess = document.getElementById("authSuccess");
+    let isSignUpMode = false;
+
+    function updateAuthUI(user) {
+      if (user) {
+        authOpenBtn.textContent = "Account";
+        authSignOutBtn.classList.remove("hidden");
+        authModalTitle.textContent = "Signed In";
+        authSuccess.textContent = `Logged in as ${user.email}`;
+        authSuccess.classList.remove("hidden");
+      } else {
+        authOpenBtn.textContent = "Sign In";
+        authSignOutBtn.classList.add("hidden");
+        authModalTitle.textContent = isSignUpMode ? "Create Student Account" : "Student Sign In";
+        authSuccess.classList.add("hidden");
+      }
+    }
+
+    supabase.auth.getSession().then(({ data }) => updateAuthUI(data?.session?.user ?? null));
+    supabase.auth.onAuthStateChange((_event, session) => updateAuthUI(session?.user ?? null));
+
+    authOpenBtn.addEventListener("click", () => {
+      authError.classList.add("hidden");
+      authModal.classList.remove("hidden");
+    });
     document.getElementById("closeAuthModal").addEventListener("click", () => authModal.classList.add("hidden"));
-    document.getElementById("authForm").addEventListener("submit", (e) => {
+
+    authToggleModeBtn.addEventListener("click", () => {
+      isSignUpMode = !isSignUpMode;
+      authModalTitle.textContent = isSignUpMode ? "Create Student Account" : "Student Sign In";
+      authSubmitBtn.textContent = isSignUpMode ? "Sign Up" : "Sign In";
+      authToggleModeBtn.textContent = isSignUpMode ? "Already have an account? Sign In" : "Need an account? Sign Up";
+      authError.classList.add("hidden");
+      authSuccess.classList.add("hidden");
+    });
+
+    authSignOutBtn.addEventListener("click", async () => {
+      await supabase.auth.signOut();
+      authModal.classList.add("hidden");
+    });
+
+    document.getElementById("authForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      authError.textContent = "Supabase Auth is not connected yet. Complete Stage 2 with your Supabase URL and anon key.";
-      authError.classList.remove("hidden");
+      authError.classList.add("hidden");
+      authSuccess.classList.add("hidden");
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+
+      authSubmitBtn.disabled = true;
+      const originalText = authSubmitBtn.textContent;
+      authSubmitBtn.textContent = "Please wait...";
+
+      try {
+        if (isSignUpMode) {
+          const { data, error } = await supabase.auth.signUp({ email, password });
+          if (error) throw error;
+          authSuccess.textContent = data.session
+            ? "Account created and signed in!"
+            : "Account created! Check your email to confirm your address.";
+          authSuccess.classList.remove("hidden");
+        } else {
+          const { error } = await supabase.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          authModal.classList.add("hidden");
+        }
+      } catch (err) {
+        authError.textContent = err?.message || "Authentication failed. Please try again.";
+        authError.classList.remove("hidden");
+      } finally {
+        authSubmitBtn.disabled = false;
+        authSubmitBtn.textContent = originalText;
+      }
     });
 
     // AI Tutor honest check
