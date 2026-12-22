@@ -412,6 +412,10 @@
         .replace(/'/g, "&#39;");
 
       return escaped
+        .replace(/^---$/gm, '<hr class="border-emerald-700/70 my-3">')
+        .replace(/^### (.+)$/gm, '<h3 class="text-base font-extrabold text-lime-300 mt-3 mb-1">$1</h3>')
+        .replace(/^## (.+)$/gm, '<h2 class="text-lg font-extrabold text-lime-300 mt-4 mb-1">$1</h2>')
+        .replace(/^\* (.+)$/gm, '<div class="pl-3 flex gap-2"><span class="text-lime-400">•</span><span>$1</span></div>')
         .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-emerald-900 text-lime-300 text-xs">$1</code>')
         .replace(/\*\*([^*]+)\*\*/g, '<strong class="text-lime-300 font-bold">$1</strong>')
         .replace(/\*([^*]+)\*/g, '<em>$1</em>')
