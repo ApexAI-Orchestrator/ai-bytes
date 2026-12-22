@@ -220,7 +220,7 @@
       </div>
     </section>
 
-    <!-- ==================== AI TUTOR (HONEST BACKEND STATUS) ==================== -->
+    <!-- ==================== AI TUTOR (LIVE + FORMATTED REPLIES) ==================== -->
     <section id="tutor" class="py-16 border-b border-emerald-200/70 dark:border-emerald-900">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="p-6 sm:p-8 rounded-2xl bg-emerald-900 text-emerald-50 border border-lime-400/30">
@@ -239,7 +239,7 @@
               Ask AI Tutor
             </button>
           </form>
-          <div id="tutorStatus" class="mt-4 p-4 rounded-xl bg-emerald-950/90 border border-emerald-800 text-sm text-emerald-100 whitespace-pre-wrap leading-relaxed hidden"></div>
+          <div id="tutorStatus" class="mt-4 p-4 rounded-xl bg-emerald-950/90 border border-emerald-800 text-sm text-emerald-100 leading-relaxed space-y-2 hidden"></div>
         </div>
       </div>
     </section>
@@ -401,6 +401,22 @@
       { title: "School Project Mentoring", desc: "Architecture notes and viva preparation." },
       { title: "AI → SI Research Briefs", desc: "Digests connecting updates to long-term AI." }
     ];
+
+    // Safe Markdown formatter for AI Tutor replies
+    function formatTutorMarkdown(rawText) {
+      const escaped = String(rawText || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
+      return escaped
+        .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-emerald-900 text-lime-300 text-xs">$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong class="text-lime-300 font-bold">$1</strong>')
+        .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+        .replace(/\n/g, "<br>");
+    }
 
     // Theme
     const themeToggle = document.getElementById("themeToggle");
@@ -576,7 +592,7 @@
       authModal.classList.add("hidden");
     });
 
-    // Sign In / Sign Up form handler (restored)
+    // Sign In / Sign Up form handler
     const authForm = document.getElementById("authForm");
     authForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -608,7 +624,7 @@
       }
     });
 
-    // AI Tutor (calls Supabase Edge Function via fetch to surface exact error messages)
+    // AI Tutor (calls Supabase Edge Function and renders formatted Markdown)
     const tutorForm = document.getElementById("tutorForm");
     const tutorInput = document.getElementById("tutorInput");
     const tutorSubmitBtn = document.getElementById("tutorSubmitBtn");
@@ -639,7 +655,7 @@
         if (!res.ok || data?.error) {
           throw new Error(data?.error || data?.message || `HTTP ${res.status}`);
         }
-        tutorStatus.textContent = data?.answer || "No answer returned. Please try rephrasing.";
+        tutorStatus.innerHTML = formatTutorMarkdown(data?.answer || "No answer returned. Please try rephrasing.");
       } catch (err) {
         tutorStatus.textContent =
           "AI Tutor error: " + (err?.message || "Unknown error") +
