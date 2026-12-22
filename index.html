@@ -175,6 +175,7 @@
           <button type="button" data-cat="School Projects" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-emerald-900/50 border border-emerald-200 dark:border-emerald-800">School Projects</button>
           <button type="button" data-cat="AI to SI" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-emerald-900/50 border border-emerald-200 dark:border-emerald-800">AI to SI</button>
           <button type="button" data-cat="Earn with AI" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-emerald-900/50 border border-emerald-200 dark:border-emerald-800">Earn with AI</button>
+          <button type="button" data-cat="Saved" id="savedFilterBtn" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-emerald-900/50 border border-emerald-200 dark:border-emerald-800">Saved (<span id="savedCount">0</span>)</button>
         </div>
         <div id="lessonGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
@@ -450,21 +451,52 @@
 
     // Render Lessons
     let activeCategory = "All";
+    let currentUser = null;
+    let bookmarkedIds = new Set();
     const lessonGrid = document.getElementById("lessonGrid");
     const searchInput = document.getElementById("searchInput");
+
+    function updateSavedCount() {
+      const el = document.getElementById("savedCount");
+      if (el) el.textContent = bookmarkedIds.size;
+    }
+
+    async function loadBookmarks(user) {
+      bookmarkedIds.clear();
+      if (!user) {
+        updateSavedCount();
+        renderLessons();
+        return;
+      }
+      const { data } = await supabase
+        .from("bookmarks")
+        .select("post_id")
+        .eq("user_id", user.id);
+      if (Array.isArray(data)) {
+        data.forEach(row => bookmarkedIds.add(String(row.post_id)));
+      }
+      updateSavedCount();
+      renderLessons();
+    }
 
     function renderLessons() {
       const q = (searchInput.value || "").toLowerCase().trim();
       const filtered = LESSONS.filter(item => {
-        const matchCat = activeCategory === "All" || item.category === activeCategory;
+        const matchCat =
+          activeCategory === "All" ||
+          (activeCategory === "Saved" ? bookmarkedIds.has(item.id) : item.category === activeCategory);
         const matchQ = !q || item.title.toLowerCase().includes(q) || item.summary.toLowerCase().includes(q);
         return matchCat && matchQ;
       });
       if (!filtered.length) {
-        lessonGrid.innerHTML = `<div class="col-span-full text-center py-8 text-sm opacity-75">No matching lessons found.</div>`;
+        lessonGrid.innerHTML = activeCategory === "Saved"
+          ? `<div class="col-span-full text-center py-8 text-sm opacity-75">No saved lessons yet. ${currentUser ? "Click the bookmark button on any lesson to save it!" : "Sign in to bookmark and save your favorite lessons."}</div>`
+          : `<div class="col-span-full text-center py-8 text-sm opacity-75">No matching lessons found.</div>`;
         return;
       }
-      lessonGrid.innerHTML = filtered.map(item => `
+      lessonGrid.innerHTML = filtered.map(item => {
+        const isSaved = bookmarkedIds.has(item.id);
+        return `
         <article class="p-6 rounded-2xl bg-white dark:bg-emerald-900/40 border border-emerald-200 dark:border-emerald-800 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between text-xs font-semibold">
@@ -474,11 +506,17 @@
             <h3 class="mt-3 font-bold text-lg">${item.title}</h3>
             <p class="mt-2 text-sm opacity-80">${item.summary}</p>
           </div>
-          <button type="button" data-lesson="${item.id}" class="open-lesson mt-5 py-2.5 rounded-xl text-sm font-bold border border-emerald-300 dark:border-emerald-700 hover:bg-lime-400 hover:text-emerald-950 transition">
-            Read Lesson
-          </button>
+          <div class="mt-5 flex gap-2">
+            <button type="button" data-lesson="${item.id}" class="open-lesson flex-1 py-2.5 rounded-xl text-sm font-bold border border-emerald-300 dark:border-emerald-700 hover:bg-lime-400 hover:text-emerald-950 transition">
+              Read Lesson
+            </button>
+            <button type="button" data-bookmark="${item.id}" title="${isSaved ? "Remove bookmark" : "Save lesson"}" class="toggle-bookmark px-3.5 py-2.5 rounded-xl text-sm font-bold border ${isSaved ? "bg-lime-400 text-emerald-950 border-lime-400" : "border-emerald-300 dark:border-emerald-700 hover:bg-emerald-100 dark:hover:bg-emerald-900"} transition">
+              ${isSaved ? "★ Saved" : "☆ Save"}
+            </button>
+          </div>
         </article>
-      `).join("");
+      `;
+      }).join("");
 
       lessonGrid.querySelectorAll(".open-lesson").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -489,6 +527,41 @@
           document.getElementById("modalSummary").textContent = l.summary;
           document.getElementById("modalCode").textContent = l.code;
           document.getElementById("lessonModal").classList.remove("hidden");
+        });
+      });
+
+      lessonGrid.querySelectorAll(".toggle-bookmark").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const postId = btn.dataset.bookmark;
+          if (!currentUser) {
+            authError.classList.add("hidden");
+            authModal.classList.remove("hidden");
+            return;
+          }
+          const isSaved = bookmarkedIds.has(postId);
+          btn.disabled = true;
+          try {
+            if (isSaved) {
+              const { error } = await supabase
+                .from("bookmarks")
+                .delete()
+                .eq("user_id", currentUser.id)
+                .eq("post_id", postId);
+              if (error) throw error;
+              bookmarkedIds.delete(postId);
+            } else {
+              const { error } = await supabase
+                .from("bookmarks")
+                .insert({ user_id: currentUser.id, post_id: postId });
+              if (error) throw error;
+              bookmarkedIds.add(postId);
+            }
+            updateSavedCount();
+            renderLessons();
+          } catch (err) {
+            console.error("Bookmark error:", err);
+            btn.disabled = false;
+          }
         });
       });
     }
@@ -559,6 +632,7 @@
     let isSignUpMode = false;
 
     function updateAuthUI(user) {
+      currentUser = user;
       if (user) {
         authOpenBtn.textContent = "Account";
         authSignOutBtn.classList.remove("hidden");
@@ -571,6 +645,7 @@
         authModalTitle.textContent = isSignUpMode ? "Create Student Account" : "Student Sign In";
         authSuccess.classList.add("hidden");
       }
+      loadBookmarks(user);
     }
 
     supabase.auth.getSession().then(({ data }) => updateAuthUI(data?.session?.user ?? null));
