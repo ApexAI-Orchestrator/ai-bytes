@@ -94,10 +94,10 @@
   </header>
 
   <main>
-    <!-- AdSense-safe placeholder (do not enable ads before approval) -->
-    <div id="ad-slot-top" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4" aria-label="Advertisement slot">
+    <!-- AdSense-safe placeholder (hidden until AdSense approval & consent) -->
+    <div id="ad-slot-top" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4" aria-label="Advertisement slot">
       <div class="min-h-[64px] rounded-xl border border-dashed border-emerald-300 dark:border-emerald-800 flex items-center justify-center text-xs text-emerald-700/70 dark:text-emerald-300/70">
-        Ad Placement (Inactive until AdSense approval &amp; consent)
+        Ad Placement
       </div>
     </div>
 
@@ -105,14 +105,14 @@
     <section id="home" class="py-16 sm:py-24 border-b border-emerald-200/70 dark:border-emerald-900">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-900 text-lime-300 border border-lime-400/30 mb-6">
-          Stage 1 Upgrade • Free Public Access • Supabase-Ready Architecture
+          Free Public Access • AI Learning Platform
         </span>
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight max-w-4xl mx-auto leading-tight">
           <span class="text-emerald-700 dark:text-lime-400">Artificial Intelligence Bytes</span>
           <span class="block mt-2">Learn AI Clearly &amp; Responsibly</span>
         </h1>
         <p class="mt-6 text-base sm:text-lg text-emerald-900/80 dark:text-emerald-200/80 max-w-2xl mx-auto">
-          Structured roadmaps, curated AI tools, hands-on school projects, daily AI briefs, and future Supabase-backed student accounts—without fake metrics or paywalls.
+          Structured roadmaps, curated AI tools, hands-on school projects, daily AI briefs, and free student accounts—without fake metrics or paywalls.
         </p>
         <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
           <a href="#roadmap" class="w-full sm:w-auto px-6 py-3 rounded-xl font-bold bg-lime-400 text-emerald-950 hover:bg-lime-300 transition">
@@ -134,7 +134,7 @@
             <strong>Artificial Intelligence Bytes</strong> is an educational initiative created to make AI concepts, workflows, and student projects understandable without hype. Our mission is to provide honest, structured learning from foundational AI to modern agentic systems and <strong>AI orchestration</strong>, paired with responsible AI and privacy practices.
           </p>
           <p class="text-emerald-900/85 dark:text-emerald-200/85 leading-relaxed">
-            <strong>Objectives &amp; Future Plans:</strong> Maintain free public access to core guides, verify tools and news before publishing, connect Supabase for student progress and profiles in Stage 2, and introduce structured courses, quizzes, and certificates in Stage 4.
+            <strong>Objectives &amp; Future Plans:</strong> Maintain free public access to core guides, verify tools and news before publishing, let students bookmark and track their learning progress, and introduce structured courses, quizzes, and certificates—coming soon.
           </p>
         </div>
         <div class="p-6 rounded-2xl bg-emerald-900 text-emerald-50 border border-lime-400/30 space-y-3">
@@ -205,17 +205,17 @@
       </div>
     </section>
 
-    <!-- ==================== PROJECTS & COURSES ARCHITECTURE ==================== -->
+    <!-- ==================== PROJECTS & COURSES ==================== -->
     <section id="projects" class="py-16 border-b border-emerald-200/70 dark:border-emerald-900">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
         <div class="p-6 rounded-2xl bg-white dark:bg-emerald-900/40 border border-emerald-200 dark:border-emerald-800">
           <h2 class="text-2xl font-extrabold">AI Projects</h2>
-          <p class="mt-2 text-sm text-emerald-900/75 dark:text-emerald-200/75">Student-ready project blueprints. Admin CRUD connects in Stage 3 via Supabase.</p>
+          <p class="mt-2 text-sm text-emerald-900/75 dark:text-emerald-200/75">Student-ready project blueprints. More guided builds are coming soon.</p>
           <div id="projectsList" class="mt-5 space-y-3"></div>
         </div>
         <div id="courses" class="p-6 rounded-2xl bg-white dark:bg-emerald-900/40 border border-emerald-200 dark:border-emerald-800">
-          <h2 class="text-2xl font-extrabold">Courses Architecture (Stage 4)</h2>
-          <p class="mt-2 text-sm text-emerald-900/75 dark:text-emerald-200/75">Database schema &amp; enrollment UI prepared for courses, quizzes, and certificates.</p>
+          <h2 class="text-2xl font-extrabold">Courses (Coming Soon)</h2>
+          <p class="mt-2 text-sm text-emerald-900/75 dark:text-emerald-200/75">Structured courses, interactive quizzes, and completion certificates are coming soon.</p>
           <div id="servicesGrid" class="mt-5 space-y-3"></div>
         </div>
       </div>
@@ -255,8 +255,8 @@
             <p class="mt-2 text-sm text-emerald-900/75 dark:text-emerald-200/75">No. All public guides, roadmaps, tools, and projects are accessible without signing in.</p>
           </details>
           <details class="p-4 rounded-xl bg-white dark:bg-emerald-900/40 border border-emerald-200 dark:border-emerald-800">
-            <summary class="font-semibold text-sm cursor-pointer">Why does Sign In mention Supabase instead of Firebase?</summary>
-            <p class="mt-2 text-sm text-emerald-900/75 dark:text-emerald-200/75">Per your upgrade specification, accounts, RLS policies, and student dashboards are planned on Supabase.</p>
+            <summary class="font-semibold text-sm cursor-pointer">Why should I create a free student account?</summary>
+            <p class="mt-2 text-sm text-emerald-900/75 dark:text-emerald-200/75">Signing in lets you bookmark favorite lessons and save your progress securely in the cloud across devices.</p>
           </details>
         </div>
 
@@ -398,7 +398,7 @@
     ];
 
     const SERVICES = [
-      { title: "Structured AI Lessons", desc: "Step-by-step guides ready for Stage 4 courses." },
+      { title: "Structured AI Lessons", desc: "Step-by-step guides and interactive courses—coming soon." },
       { title: "School Project Mentoring", desc: "Architecture notes and viva preparation." },
       { title: "AI → SI Research Briefs", desc: "Digests connecting updates to long-term AI." }
     ];
@@ -759,7 +759,7 @@
 
     // Legal modal
     const LEGAL = {
-      privacy: ["Privacy Policy", "Public lessons can be read without signing in. In Stage 2, student profiles and bookmarks will be stored in Supabase with Row Level Security."],
+      privacy: ["Privacy Policy", "Public lessons can be read without signing in. Student accounts and bookmarks are stored securely with Row Level Security."],
       cookie: ["Cookie Policy", "Essential local storage supports theme and consent preferences. Optional analytics and advertising remain disabled until you opt in."],
       terms: ["Terms & Conditions", "Educational guides are provided as-is for learning. Verify official documentation before deploying code or tools."]
     };
