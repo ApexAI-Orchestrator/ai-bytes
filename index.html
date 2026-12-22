@@ -575,7 +575,40 @@
       await supabase.auth.signOut();
       authModal.classList.add("hidden");
     });
-    // AI Tutor (calls Supabase Edge Function)
+
+    // Sign In / Sign Up form handler (restored)
+    const authForm = document.getElementById("authForm");
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      authError.classList.add("hidden");
+      authSuccess.classList.add("hidden");
+      authSubmitBtn.disabled = true;
+      const originalLabel = authSubmitBtn.textContent;
+      authSubmitBtn.textContent = isSignUpMode ? "Creating account..." : "Signing in...";
+
+      try {
+        if (isSignUpMode) {
+          const { error } = await supabase.auth.signUp({ email, password });
+          if (error) throw error;
+          authSuccess.textContent = "Account created! Check your email to confirm (if enabled in Supabase).";
+          authSuccess.classList.remove("hidden");
+        } else {
+          const { error } = await supabase.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          authModal.classList.add("hidden");
+        }
+      } catch (err) {
+        authError.textContent = err?.message || "Authentication failed. Please try again.";
+        authError.classList.remove("hidden");
+      } finally {
+        authSubmitBtn.disabled = false;
+        authSubmitBtn.textContent = originalLabel;
+      }
+    });
+
+    // AI Tutor (calls Supabase Edge Function via fetch to surface exact error messages)
     const tutorForm = document.getElementById("tutorForm");
     const tutorInput = document.getElementById("tutorInput");
     const tutorSubmitBtn = document.getElementById("tutorSubmitBtn");
@@ -593,16 +626,24 @@
       tutorStatus.classList.remove("hidden");
 
       try {
-        const { data, error } = await supabase.functions.invoke("ai-tutor", {
-          body: { question }
+        const res = await fetch(`${SUPABASE_URL}/functions/v1/ai-tutor`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_PUBLISHABLE_KEY,
+            "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+          },
+          body: JSON.stringify({ question })
         });
-        if (error) throw error;
-        if (data?.error) throw new Error(data.error);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data?.error) {
+          throw new Error(data?.error || data?.message || `HTTP ${res.status}`);
+        }
         tutorStatus.textContent = data?.answer || "No answer returned. Please try rephrasing.";
       } catch (err) {
         tutorStatus.textContent =
-          "Could not reach the AI Tutor backend yet. Make sure you deployed the 'ai-tutor' Edge Function and added your GEMINI_API_KEY secret in Supabase.\n\nDetails: " +
-          (err?.message || "Unknown error");
+          "AI Tutor error: " + (err?.message || "Unknown error") +
+          "\n\n(Check Supabase Edge Functions -> ai-tutor -> Logs & Secrets -> GEMINI_API_KEY.)";
       } finally {
         tutorSubmitBtn.disabled = false;
         tutorSubmitBtn.textContent = originalText;
